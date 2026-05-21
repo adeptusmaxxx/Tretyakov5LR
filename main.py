@@ -1,9 +1,13 @@
-from flask import Flask, render_template
+# БЛОК ПОДКЛЮЧЕНИЯ БИБЛИОТЕК
+from flask import Flask, render_template  # Импорт Flask и функции рендеринга HTML-шаблонов
 
-app = Flask(__name__)
+# БЛОК ИНИЦИАЛИЗАЦИИ Flask-ПРИЛОЖЕНИЯ
+app = Flask(__name__)  # Создание экземпляра веб-приложения
 
-@app.route('/')
+# БЛОК МАРШРУТИЗАЦИИ (ОБРАБОТЧИК HTTP-ЗАПРОСОВ)
+@app.route('/')  # Декоратор: привязывает функцию к корневому URL ("/")
 def hello_world():
-    return render_template("index.html")
+    return render_template("index.html")  # Возвращает HTML-страницу, сгенерированную из шаблона index.html
 
-app.run("0.0.0.0")
+# БЛОК ЗАПУСКА ВЕБ-СЕРВЕРА
+app.run("0.0.0.0")  # Запуск сервера на всех сетевых интерфейсах (доступ извне)

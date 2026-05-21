@@ -1,18 +1,20 @@
 <!DOCTYPE html>
 <html>
 
-<head>
+<head> <!-- БЛОК ЗАГОЛОВКА СТРАНИЦЫ: мета-теги, заголовок, подключение внешних ресурсов -->
   <meta charset="UTF-8">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Roboflow + Replit Example</title>
 
-  <!-- Load roboflow.js, the script that will handle loading and running our computer vision model in the browser -->
+  <!-- БЛОК ПОДКЛЮЧЕНИЯ ВНЕШНИХ JS-БИБЛИОТЕК: inferencejs обеспечивает запуск моделей Roboflow в браузере -->
   <script src="https://cdn.jsdelivr.net/npm/inferencejs"></script>
   
+  <!-- БЛОК ПОДКЛЮЧЕНИЯ СТИЛЕЙ CSS для оформления интерфейса -->
   <link rel="stylesheet" href="/static/styles.css" />
 
+  <!-- БЛОК КОНФИГУРАЦИИ МОДЕЛИ: задаются параметры API-ключа, модели и порога достоверности -->
   <script>
     // Replace the key below with your Roboflow publishable key
     var publishable_key = "rf_l8GLzZgLQL6gZLAin1iU";
@@ -25,14 +27,15 @@
     // and filtering out predictions by confidence level using the
     //"Prediction Confidence %" filter
 
-    const CONFIDENCE_THRESHOLD = 0.1;
-    const MODEL_NAME = "microsoft-coco";
-    const MODEL_VERSION = 9;
+    const CONFIDENCE_THRESHOLD = 0.1;  // Минимальный порог достоверности для первичной фильтрации (10%)
+    const MODEL_NAME = "microsoft-coco";  // Название предобученной модели COCO (80 классов объектов)
+    const MODEL_VERSION = 9;  // Версия используемой модели
   </script>
 </head>
 
-<body>
+<body> <!-- БЛОК ТЕЛА СТРАНИЦЫ: основное содержимое интерфейса -->
   <main>
+    <!-- ЗАГОЛОВОК И ОПИСАНИЕ: пояснительные тексты о возможностях Roboflow -->
     <h1>Roboflow + Replit Web Example 🚀</h1>
     <p>Roboflow enables you to build and run custom computer vision models in your browser, on your device (i.e. NVIDIA
       Jetson, Luxonis OAK, via Docker), and via API.
@@ -44,24 +47,29 @@
     <p>Using the demo below, you can identify <a href="https://universe.roboflow.com/jacob-solawetz/microsoft-coco">80
         different objects</a> using your webcam, from people to chairs to cups.</p>
 
+    <!-- БЛОК ИНДИКАТОРА ЗАГРУЗКИ: отображается пока модель и камера не инициализированы -->
     <p id="loading">Loading...</p>
 
+    <!-- БЛОК ВИДЖЕТА РАСПОЗНАВАНИЯ: canvas используется для отображения видеопотока и отрисовки рамок -->
     <!-- The canvas below is required -->
     <section class="infer-widget">
       <canvas width="640" height="480" id="video_canvas"></canvas>
     </section>
 
+    <!-- БЛОК НАСТРОЕК: ползунок для регулировки порога достоверности прогноза (Prediction Confidence) -->
     <section id="settings">
       <label for="confidence">Prediction Confidence %</label><br>
       <input type="range" min="1" max="100" value="60" class="slider" id="confidence">
     </section>
 
+    <!-- БЛОК ССЫЛОК: кнопки для перехода к документации и библиотеке моделей Roboflow -->
     <section class="links">
       <a href="https://blog.roboflow.com/getting-started-with-roboflow/" class="styled-button">Build a Custom Model</a>
       <a href="https://universe.roboflow.com" class="styled-button styled-button-turqouise">Explore 50k+
         Models and Datasets</a>
     </section>
 
+    <!-- БЛОК ПОДКЛЮЧЕНИЯ КЛИЕНТСКОЙ ЛОГИКИ: загрузка основного JS-файла с функциями работы с камерой и инференсом -->
     <!-- Load our application logic -->
     <script src="/static/script.js"></script>
   </main>

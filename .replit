@@ -1,37 +1,39 @@
-# The command that runs the program. If the interpreter field is set, it will have priority and this run command will do nothing
+# БЛОК КОМАНДЫ ЗАПУСКА: определяет, какая команда выполняется при нажатии кнопки Run
 run = "python3 main.py"
 
-# The primary language of the repl. There can be others, though!
-language = "python3"
-entrypoint = "main.py"
-# A list of globs that specify which files and directories should
-# be hidden in the workspace.
+# БЛОК ЯЗЫКА ПРОГРАММИРОВАНИЯ И ТОЧКИ ВХОДА
+language = "python3"  # Язык проекта
+entrypoint = "main.py"  # Файл, с которого начинается выполнение
+
+# БЛОК СКРЫТЫХ ФАЙЛОВ И КАТАЛОГОВ (не отображаются в боковой панели Replit)
 hidden = ["venv", ".config", "**/__pycache__", "**/.mypy_cache", "**/*.pyc"]
-modules = ["python-3.10"]
 
-# Specifies which nix channel to use when building the environment.
+# БЛОК NIX-НАСТРОЕК ОКРУЖЕНИЯ
 [nix]
-channel = "stable-22_11"
-packages = ["gdb"]
+channel = "stable-22_11"  # Канал Nix-пакетов (стабильная версия от ноября 2022)
+packages = ["gdb"]        # Дополнительные системные пакеты (отладчик GDB)
 
+# БЛОК ПЕРЕМЕННЫХ ОКРУЖЕНИЯ
 [env]
+# Переменные окружения (пусто, можно добавлять при необходимости)
 
-# Enable unit tests. This is only supported for a few languages.
+# БЛОК НАСТРОЕК ЮНИТ-ТЕСТИРОВАНИЯ
 [unitTest]
-language = "python3"
+language = "python3"  # Язык для тестов
 
-# These are the files that need to be preserved when this 
-# language template is used as the base language template
-# for Python repos imported from GitHub
+# БЛОК НАСТРОЕК ИМПОРТА ИЗ GITHUB
 [gitHubImport]
-requiredFiles = [".replit", "replit.nix", ".config", "venv"]
+requiredFiles = [".replit", "replit.nix", ".config", "venv"]  # Файлы, которые сохраняются при импорте
 
+# БЛОК НАСТРОЕК ДЕПЛОЯ (публикации приложения)
 [deployment]
-run = ["sh", "-c", "python3 main.py"]
+run = ["sh", "-c", "python3 main.py"]  # Команда запуска при деплое
 
+# БЛОК ПРОБРОСА ПОРТОВ: связывает внутренний порт Replit с внешним
 [[ports]]
-localPort = 5000
-externalPort = 80
+localPort = 5000   # Порт, на котором слушает Flask-приложение
+externalPort = 80  # Внешний порт (стандартный HTTP-порт)
 
+# БЛОК АГЕНТА (расширенные возможности Replit)
 [agent]
-expertMode = true
+expertMode = true  # Включение режима эксперта (доступ к дополнительным настройкам)
